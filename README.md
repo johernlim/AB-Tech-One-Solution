@@ -21,7 +21,12 @@ The form validates required fields and opens a prepared email in the visitor's e
 
 ## Publish
 
-Push this repository to GitHub and configure Pages to deploy from the root of the `main` branch. All asset paths are relative and support project Pages URLs. For Netlify, publish the repository root with no build command. Custom domain/DNS setup is separate; this repository does not change the existing live domain.
+The website is hosted on Cloudflare Pages at https://ab-tech-one-solution.pages.dev. The source code is stored on GitHub. Pushing to the `main` branch deploys automatically:
+
+- **Cloudflare Pages** publishes the website, including the `functions/` folder that renders the catalogue pages.
+- **Cloudflare Workers Builds** deploys the `ab-tech-catalogue-auth` backend from `auth-worker/`, which uses the `ab-tech-staff` D1 database.
+
+Check the result of each deployment in the [Cloudflare dashboard](https://dash.cloudflare.com) under **Workers & Pages**. Custom domain/DNS setup is separate and managed in Cloudflare.
 
 ## Assets
 
